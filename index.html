@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narendra Mannepalli | Aspiring Python Full Stack Developer</title>
+  <meta name="description" content="Narendra Mannepalli - Aspiring Python Full Stack Developer specializing in Django, AWS, REST APIs, SQL, and AI-powered applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #0f172a;
+      --surface: rgba(15, 23, 42, 0.75);
+      --surface-light: rgba(30, 41, 59, 0.8);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.15);
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --gradient: linear-gradient(135deg, #2563eb, #60a5fa);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: rgba(255,255,255,0.8);
+      --surface-light: rgba(248,250,252,0.9);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --border: rgba(15,23,42,0.08);
+      --shadow: 0 20px 50px rgba(15,23,42,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(37,99,235,0.15), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(96,165,250,0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      transition: all 0.4s ease;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(15,23,42,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light nav {
+      background: rgba(255,255,255,0.8);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .toggle-btn {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-text h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 450px;
+      margin: auto;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      padding: 7rem 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 1rem;
+    }
+
+    .skill {
+      padding: 1rem;
+      text-align: center;
+      border-radius: 18px;
+      background: var(--surface-light);
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item span {
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .project-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.15);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 4rem 0;
+      text-align: center;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero-text h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">Narendra Mannepalli</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <button class="toggle-btn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text fade-in">
+      <h1>Narendra Mannepalli</h1>
+      <h2>Aspiring Python Full Stack Developer</h2>
+      <p>
+        Final-year Computer Science student building scalable back-end systems, cloud-based applications, and AI-powered software solutions using Python, Django, AWS, and modern web technologies.
+      </p>
+      <div class="hero-buttons">
+        <a href="mailto:narendramannepalli94@gmail.com" class="btn btn-primary">Contact Me</a>
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-image fade-in">
+      <img src="Narendra.png" alt="Narendra Mannepalli">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container fade-in">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+      <p>
+        I'm Narendra Mannepalli aspiring Python Full Stack Developer with practical expertise in Django, REST APIs, SQL databases, AWS cloud technologies, and AI-driven systems. He combines software engineering fundamentals with hands-on project development to create scalable, production-ready applications focused on modern engineering standards.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="container fade-in">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill">Python</div>
+      <div class="skill">Django</div>
+      <div class="skill">REST APIs</div>
+      <div class="skill">SQL</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">PostgreSQL</div>
+      <div class="skill">AWS</div>
+      <div class="skill">ETL Pipelines</div>
+      <div class="skill">Git/GitHub</div>
+      <div class="skill">HTML/CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Machine Learning</div>
+      <div class="skill">Deep Learning</div>
+      <div class="skill">Streamlit</div>
+      <div class="skill">API Integration</div>
+      <div class="skill">Debugging</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="container fade-in">
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="card timeline-item">
+        <h3>Data Engineering Virtual Intern</h3>
+        <span>Eduskills — AICTE & AWS Academy | 2024</span>
+        <p>
+          Worked on cloud-based ETL pipelines using AWS services including S3, Lambda, Glue, and Redshift while applying Python automation, SQL workflows, and modern software development practices.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container fade-in">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="card project-card">
+        <h3>Deep Learning Lung Cancer & Pneumonia Detector</h3>
+        <p>
+          Developed an AI-powered diagnostic system using ResNet and Vision Transformer achieving 92–96% accuracy for medical imaging classification, integrated with HiResCAM explainability and deployed through Streamlit for real-time healthcare analysis.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">ResNet</span>
+          <span class="tag">Vision Transformer</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="container fade-in">
+    <h2 class="section-title">Education</h2>
+    <div class="card timeline-item">
+      <h3>B.Tech in Computer Science & Data Science</h3>
+      <span>QIS College of Engineering and Technology | 2022 – 2026</span>
+      <p>
+        Coursework includes Data Structures, DBMS, Python Programming, OOP, Operating Systems, Web Technologies, and AI.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <h3>Let's Build Something Great</h3>
+    <p>Ongole, Andhra Pradesh, India</p>
+    <div class="social-links">
+      <a href="mailto:narendramannepalli94@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mannepalli-narendra-718a1632b/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Mnarendra563" target="_blank">GitHub</a>
+    </div>
+    <p style="margin-top:2rem;">© 2026 Narendra Mannepalli. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    localStorage.setItem(
+      'theme',
+      document.body.classList.contains('light') ? 'light' : 'dark'
+    );
+  }
+
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light');
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
